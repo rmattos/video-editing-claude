@@ -1,0 +1,1 @@
+Agora faz uma versão em pé, 1080x1920, para o YouTube Shorts: meu rosto no centro, legenda maior e as edições empilhadas acima ou abaixo do rosto, sem cobrir. Mesma fala e mesmos cortes. Não mexa na versão deitada. Confira e renderize em renders/shorts.mp4, sem me perguntar nada.

@@ -1,0 +1,1 @@
+Gostei. Agora troca só o final: no lugar de "Peça o seu", um botão amarelo grande escrito "Abre às 7h, todo dia". O resto fica igual. Confira e renderize em renders/cafe-serra-v2.mp4, sem me perguntar nada.

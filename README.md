@@ -37,6 +37,7 @@ Prefere pedir? Abra a pasta do kit no Claude e cole: *Leia o README deste projet
 1. Abra a pasta do exemplo numa **sessão nova** do Claude Code (as skills só carregam em sessão nova):
    `cd 02-produto-cafe-serra` e depois `claude`
 2. Cole o texto de `prompt.md`. Quando terminar, o vídeo está em `renders/`.
+3. Assista e peça o que mudar, na mesma conversa. Os exemplos 05 e 06 trazem um `ajuste.md` para experimentar.
 
 Os exemplos 01 a 04 também têm `prompt-detalhado.md`: a mesma encomenda com mais regras, para quem quer controlar cada cena.
 
@@ -79,7 +80,7 @@ e acrescente ao pedido: *Use o Hyperframes na versão 0.10.4.*
 
 ## O que foi testado
 
-Em 30/11 e 01/12/2026, no Linux (WSL2), com Node 26.14 e Hyperframes 0.10.4. Nada foi testado no Windows nem no Mac.
+Em 30/11 e 01/12/2026, no Linux (WSL2), com Node 26.14 e Hyperframes 0.10.4, salvo onde a tabela diz outra versão. Nada foi testado no Windows nem no Mac.
 
 | Item | Resultado |
 |---|---|
@@ -90,7 +91,8 @@ Em 30/11 e 01/12/2026, no Linux (WSL2), com Node 26.14 e Hyperframes 0.10.4. Nad
 | `03-motion-graphic-avaliacoes/prompt.md` | vídeo pronto e conferido em 7 min, 0 erros no check |
 | `04-storytelling-cigarra-formiga/prompt.md` | vídeo pronto e conferido em 12 min, 0 erros no check |
 | `05-video-gravado/prompt.md` | vídeo pronto e conferido em 22 min, 0 erros no check; a fala inteira foi conferida por Whisper |
-| `06-cafeteria-fotos-reais/prompt.md` | vídeo pronto e conferido em 56 min numa máquina sem placa de vídeo, 0 erros no check. Cerca de 10 min foram um render interrompido; depois o pedido ganhou "trate a cor uma vez só" e um texto mudou, e não foi rodado de novo |
+| `06-cafeteria-fotos-reais/prompt.md` | rodado em 01/12 com o Hyperframes 0.10.6: vídeo pronto e conferido em 36 min, numa máquina sem placa de vídeo, 0 erros no check. Uns 10 min foram espera por uma segunda revisão que só existia no teste |
+| `05` e `06`, `ajuste.md` | rodados numa sessão nova, sobre o projeto já pronto: o ajuste do 06 levou 5 min e o do 05 (versão em pé) levou 21 min, com Node 22.23 e Hyperframes 0.10.6, 0 erros no check |
 | Narrações (20 arquivos) | transcritas por Whisper: 18 iguais ao texto. No 04, `par-2` saiu "Vem a cantar" (texto: "Venha cantar") e `par-3` saiu "nenhum único" (texto: "nem um único"), o que pode ser da transcrição. Volume em -16 LUFS. O sotaque não foi conferido de ouvido |
 | Voz sintética local | `pip install kokoro-onnx soundfile` e `tts --voice pm_alex` funcionaram num ambiente Python limpo |
 
