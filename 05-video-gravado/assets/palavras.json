@@ -1,0 +1,350 @@
+[
+{
+"id": "w0",
+"text": "como",
+"start": 0.0,
+"end": 0.2
+},
+{
+"id": "w1",
+"text": "raspardados",
+"start": 0.2,
+"end": 1.04
+},
+{
+"id": "w2",
+"text": "de",
+"start": 1.04,
+"end": 1.3
+},
+{
+"id": "w3",
+"text": "sites",
+"start": 1.3,
+"end": 1.56
+},
+{
+"id": "w4",
+"text": "apenas",
+"start": 1.56,
+"end": 2.06
+},
+{
+"id": "w5",
+"text": "conversando",
+"start": 2.06,
+"end": 2.56
+},
+{
+"id": "w6",
+"text": "com",
+"start": 2.56,
+"end": 2.74
+},
+{
+"id": "w7",
+"text": "seu",
+"start": 2.74,
+"end": 3.12
+},
+{
+"id": "w8",
+"text": "assistente",
+"start": 3.12,
+"end": 3.56
+},
+{
+"id": "w9",
+"text": "de",
+"start": 3.56,
+"end": 3.74
+},
+{
+"id": "w10",
+"text": "A.",
+"start": 3.74,
+"end": 3.84
+},
+{
+"id": "w11",
+"text": "É",
+"start": 4.18,
+"end": 4.28
+},
+{
+"id": "w12",
+"text": "isso",
+"start": 4.28,
+"end": 4.38
+},
+{
+"id": "w13",
+"text": "que",
+"start": 4.38,
+"end": 4.42
+},
+{
+"id": "w14",
+"text": "eu",
+"start": 4.42,
+"end": 4.5
+},
+{
+"id": "w15",
+"text": "vou",
+"start": 4.5,
+"end": 4.56
+},
+{
+"id": "w16",
+"text": "mostrar",
+"start": 4.56,
+"end": 4.74
+},
+{
+"id": "w17",
+"text": "no",
+"start": 4.74,
+"end": 4.84
+},
+{
+"id": "w18",
+"text": "vídeo",
+"start": 4.84,
+"end": 5.02
+},
+{
+"id": "w19",
+"text": "de",
+"start": 5.02,
+"end": 5.18
+},
+{
+"id": "w20",
+"text": "hoje.",
+"start": 5.18,
+"end": 5.44
+},
+{
+"id": "w21",
+"text": "Fala,",
+"start": 5.78,
+"end": 5.88
+},
+{
+"id": "w22",
+"text": "brothers!",
+"start": 5.94,
+"end": 6.26
+},
+{
+"id": "w23",
+"text": "Beleza?",
+"start": 6.6,
+"end": 7.0
+},
+{
+"id": "w24",
+"text": "Eu",
+"start": 7.6,
+"end": 7.72
+},
+{
+"id": "w25",
+"text": "sou",
+"start": 7.72,
+"end": 7.84
+},
+{
+"id": "w26",
+"text": "Roger,",
+"start": 7.84,
+"end": 8.28
+},
+{
+"id": "w27",
+"text": "empreendedor",
+"start": 8.48,
+"end": 9.0
+},
+{
+"id": "w28",
+"text": "e",
+"start": 9.0,
+"end": 9.42
+},
+{
+"id": "w29",
+"text": "especialista",
+"start": 9.42,
+"end": 9.92
+},
+{
+"id": "w30",
+"text": "em",
+"start": 9.92,
+"end": 10.1
+},
+{
+"id": "w31",
+"text": "A.",
+"start": 10.1,
+"end": 10.26
+},
+{
+"id": "w32",
+"text": "E",
+"start": 10.48,
+"end": 10.56
+},
+{
+"id": "w33",
+"text": "toda",
+"start": 10.56,
+"end": 10.66
+},
+{
+"id": "w34",
+"text": "semana",
+"start": 10.66,
+"end": 11.02
+},
+{
+"id": "w35",
+"text": "eu",
+"start": 11.02,
+"end": 11.22
+},
+{
+"id": "w36",
+"text": "trago",
+"start": 11.22,
+"end": 11.38
+},
+{
+"id": "w37",
+"text": "aqui",
+"start": 11.38,
+"end": 11.48
+},
+{
+"id": "w38",
+"text": "no",
+"start": 11.48,
+"end": 11.56
+},
+{
+"id": "w39",
+"text": "canal",
+"start": 11.56,
+"end": 11.98
+},
+{
+"id": "w40",
+"text": "uma",
+"start": 11.98,
+"end": 12.44
+},
+{
+"id": "w41",
+"text": "nova",
+"start": 12.44,
+"end": 12.66
+},
+{
+"id": "w42",
+"text": "estratégia",
+"start": 12.66,
+"end": 13.02
+},
+{
+"id": "w43",
+"text": "para",
+"start": 13.02,
+"end": 13.16
+},
+{
+"id": "w44",
+"text": "você",
+"start": 13.16,
+"end": 13.36
+},
+{
+"id": "w45",
+"text": "aplicar",
+"start": 13.36,
+"end": 13.68
+},
+{
+"id": "w46",
+"text": "no",
+"start": 13.68,
+"end": 13.8
+},
+{
+"id": "w47",
+"text": "seu",
+"start": 13.8,
+"end": 13.96
+},
+{
+"id": "w48",
+"text": "dia",
+"start": 13.96,
+"end": 14.14
+},
+{
+"id": "w49",
+"text": "a",
+"start": 14.14,
+"end": 14.2
+},
+{
+"id": "w50",
+"text": "dia.",
+"start": 14.2,
+"end": 14.36
+},
+{
+"id": "w51",
+"text": "Então,",
+"start": 14.96,
+"end": 15.26
+},
+{
+"id": "w52",
+"text": "dê",
+"start": 15.42,
+"end": 15.48
+},
+{
+"id": "w53",
+"text": "seu",
+"start": 15.48,
+"end": 15.56
+},
+{
+"id": "w54",
+"text": "like",
+"start": 15.56,
+"end": 15.92
+},
+{
+"id": "w55",
+"text": "e",
+"start": 15.92,
+"end": 16.56
+},
+{
+"id": "w56",
+"text": "vem",
+"start": 16.56,
+"end": 16.7
+},
+{
+"id": "w57",
+"text": "comigo!",
+"start": 16.7,
+"end": 16.9
+}
+]

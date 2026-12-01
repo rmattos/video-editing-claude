@@ -1,0 +1,50 @@
+[
+ {
+  "arquivo": "foto-1.jpg",
+  "titulo": "Beans (42182293175).jpg",
+  "autor": "Skitterphoto",
+  "licenca": "CC0",
+  "origem": "https://commons.wikimedia.org/wiki/File:Beans_(42182293175).jpg",
+  "alteracoes": "recortada em 1300x1920"
+ },
+ {
+  "arquivo": "foto-2.jpg",
+  "titulo": "Coffee machine grinding beans (Unsplash).jpg",
+  "autor": "Crew crew",
+  "licenca": "CC0",
+  "origem": "https://commons.wikimedia.org/wiki/File:Coffee_machine_grinding_beans_(Unsplash).jpg",
+  "alteracoes": "recortada em 1300x1920; logotipos do fabricante removidos"
+ },
+ {
+  "arquivo": "foto-3.jpg",
+  "titulo": "Machine pouring coffee (Unsplash).jpg",
+  "autor": "Gold Coast Media Lab Helensvale Library goldcoastmedialab",
+  "licenca": "CC0",
+  "origem": "https://commons.wikimedia.org/wiki/File:Machine_pouring_coffee_(Unsplash).jpg",
+  "alteracoes": "recortada em 1300x1920"
+ },
+ {
+  "arquivo": "foto-4.jpg",
+  "titulo": "Close-up of Woman Holding Coffee Cup at Cafe (28217840617).jpg",
+  "autor": "Chevanon Photography",
+  "licenca": "CC0",
+  "origem": "https://commons.wikimedia.org/wiki/File:Close-up_of_Woman_Holding_Coffee_Cup_at_Cafe_(28217840617).jpg",
+  "alteracoes": "recortada em 1300x1920"
+ },
+ {
+  "arquivo": "foto-5.jpg",
+  "titulo": "Two Hands Cafe latte art (Unsplash).jpg",
+  "autor": "Drew Coffman drewcoffman",
+  "licenca": "CC0",
+  "origem": "https://commons.wikimedia.org/wiki/File:Two_Hands_Cafe_latte_art_(Unsplash).jpg",
+  "alteracoes": "recortada em 1300x1920"
+ },
+ {
+  "arquivo": "foto-6.jpg",
+  "titulo": "Coffee in Montreal (Unsplash).jpg",
+  "autor": "Luke Chesser lukechesser",
+  "licenca": "CC0",
+  "origem": "https://commons.wikimedia.org/wiki/File:Coffee_in_Montreal_(Unsplash).jpg",
+  "alteracoes": "recortada em 1300x1920"
+ }
+]

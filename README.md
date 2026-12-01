@@ -9,6 +9,8 @@ Cada pasta numerada é um exemplo pronto: um `prompt.md` (o pedido) e os arquivo
 | `02-produto-cafe-serra` | 1080x1080, 15 s | seis fotos trocadas no ritmo da música |
 | `03-motion-graphic-avaliacoes` | 1920x1080, 8 s | barras animadas com dado real |
 | `04-storytelling-cigarra-formiga` | 1920x1080, 50 s | fábula narrada em português |
+| `05-video-gravado` | 1920x1080, 16 s | um vídeo gravado para a câmera, editado pelo que é dito |
+| `06-cafeteria-fotos-reais` | 1080x1920, 15 s | seis fotos reais, editadas pelo que aparece nelas |
 
 ## Instalar (uma vez)
 
@@ -36,7 +38,7 @@ Prefere pedir? Abra a pasta do kit no Claude e cole: *Leia o README deste projet
    `cd 02-produto-cafe-serra` e depois `claude`
 2. Cole o texto de `prompt.md`. Quando terminar, o vídeo está em `renders/`.
 
-Cada exemplo também tem `prompt-detalhado.md`: a mesma encomenda com mais regras, para quem quer controlar cada cena.
+Os exemplos 01 a 04 também têm `prompt-detalhado.md`: a mesma encomenda com mais regras, para quem quer controlar cada cena.
 
 ## Fazer o seu
 
@@ -68,7 +70,8 @@ e acrescente ao pedido: *Use o Hyperframes na versão 0.10.4.*
 
 - Apps (Duolingo, Spotify, iFood, Nubank): nomes, notas e contagens de avaliação vêm da App Store do Brasil, consultada em 28/09/2026. Ícones e prints são material público da loja e pertencem aos donos. O pedido inclui o selo "Demonstração não oficial, sem vínculo com o app". Não sugira parceria e confira os termos antes de publicar algo comercial.
 - Os prints e ícones mudam quando o app atualiza a loja (em 30/11/2026, o ícone do Duolingo era um temático, amarelo). O mapa "print-N mostra tal coisa" vale para 28/09/2026: abra os arquivos baixados e ajuste o pedido se a ordem mudou.
-- Café Serra é uma marca fictícia. As seis imagens são ilustrações vetoriais criadas para o exemplo, não fotos.
+- Café Serra é uma marca fictícia. No 02, as seis imagens são ilustrações vetoriais. No 06, são fotos reais em CC0 (Wikimedia Commons), recortadas, com os logotipos do moedor removidos; autores e links em `06-cafeteria-fotos-reais/assets/fotos/creditos.json`.
+- No 05, o vídeo e as capas são do canal [@roger_mattos](https://www.youtube.com/@roger_mattos), só para praticar: troque pelo seu vídeo. A transcrição (`palavras.json`) é automática e está com os erros originais, de propósito. Para a sua, exporte a legenda do YouTube Studio e avise no pedido que ela é por frase.
 - A fábula "A cigarra e a formiga" é de Esopo (domínio público); o texto de `roteiro.txt` é uma recontagem.
 - As narrações foram geradas com Kokoro, voz `pm_alex`.
 - As quatro trilhas são originais, sintetizadas para o kit, sem direitos de terceiros. O código que gerou imagens e música está em `_fontes`.
@@ -76,7 +79,7 @@ e acrescente ao pedido: *Use o Hyperframes na versão 0.10.4.*
 
 ## O que foi testado
 
-Em 30/11/2026, no Linux (WSL2), com Node 26.14 e Hyperframes 0.10.4. Nada foi testado no Windows nem no Mac.
+Em 30/11 e 01/12/2026, no Linux (WSL2), com Node 26.14 e Hyperframes 0.10.4. Nada foi testado no Windows nem no Mac.
 
 | Item | Resultado |
 |---|---|
@@ -86,6 +89,8 @@ Em 30/11/2026, no Linux (WSL2), com Node 26.14 e Hyperframes 0.10.4. Nada foi te
 | `01-app-duolingo/prompt.md` | vídeo pronto e conferido em 13 min, 0 erros no check com a área segura do Reels (para TikTok e Shorts sobram avisos) |
 | `03-motion-graphic-avaliacoes/prompt.md` | vídeo pronto e conferido em 7 min, 0 erros no check |
 | `04-storytelling-cigarra-formiga/prompt.md` | vídeo pronto e conferido em 12 min, 0 erros no check |
+| `05-video-gravado/prompt.md` | vídeo pronto e conferido em 22 min, 0 erros no check; a fala inteira foi conferida por Whisper |
+| `06-cafeteria-fotos-reais/prompt.md` | vídeo pronto e conferido em 56 min numa máquina sem placa de vídeo, 0 erros no check. Cerca de 10 min foram um render interrompido; depois o pedido ganhou "trate a cor uma vez só" e um texto mudou, e não foi rodado de novo |
 | Narrações (20 arquivos) | transcritas por Whisper: 18 iguais ao texto. No 04, `par-2` saiu "Vem a cantar" (texto: "Venha cantar") e `par-3` saiu "nenhum único" (texto: "nem um único"), o que pode ser da transcrição. Volume em -16 LUFS. O sotaque não foi conferido de ouvido |
 | Voz sintética local | `pip install kokoro-onnx soundfile` e `tts --voice pm_alex` funcionaram num ambiente Python limpo |
 
