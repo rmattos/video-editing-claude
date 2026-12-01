@@ -1,59 +1,94 @@
 # Kit de exemplos: vídeos com Claude Code + Hyperframes
 
-Cada pasta numerada é um exemplo pronto: um `prompt.md` real e os arquivos que ele usa.
+Cada pasta numerada é um exemplo pronto: um `prompt.md` (o pedido) e os arquivos que ele usa. Você abre a pasta no Claude, cola o pedido e recebe um MP4.
 
-| Pasta | Fluxo | Formato | O que é |
-|---|---|---|---|
-| `01-app-duolingo` | `/product-launch-video` | 1080x1920, 25 s | app famoso, com ícone e prints reais da App Store |
-| `01b-app-spotify`, `01c-app-ifood` | `/product-launch-video` | 1080x1920, 25 s | o mesmo prompt para outros dois apps |
-| `02-produto-cafe-serra` | `/music-to-video` | 1080x1080, 15 s | seis fotos cortadas no ritmo da música |
-| `03-motion-graphic-avaliacoes` | `/motion-graphics` | 1920x1080, 8 s | barras animadas com dado real |
-| `04-storytelling-cigarra-formiga` | `/faceless-explainer` | 1920x1080, 50 s | fábula narrada em português |
+| Pasta | Formato | O que é |
+|---|---|---|
+| `01-app-duolingo` | 1080x1920, 25 s | app famoso, com ícone e prints reais da App Store |
+| `01b-app-spotify`, `01c-app-ifood` | 1080x1920, 25 s | o mesmo pedido para outros dois apps |
+| `02-produto-cafe-serra` | 1080x1080, 15 s | seis fotos trocadas no ritmo da música |
+| `03-motion-graphic-avaliacoes` | 1920x1080, 8 s | barras animadas com dado real |
+| `04-storytelling-cigarra-formiga` | 1920x1080, 50 s | fábula narrada em português |
 
-## Como usar
+## Instalar (uma vez)
 
-### Instalar (uma vez)
-
-Precisa de Git, Node 22 ou mais novo, FFmpeg e Claude Code.
+Precisa de [Claude Code](https://claude.com/claude-code), [Node 22.19 ou mais novo](https://nodejs.org), [FFmpeg](https://ffmpeg.org/download.html) e [Git](https://git-scm.com).
 
 ```
 git clone https://github.com/rmattos/video-editing-claude
 cd video-editing-claude
-node baixar-assets.mjs
-npx skills add heygen-com/hyperframes --full-depth -g -y -a claude-code
+npx hyperframes skills update
 npx hyperframes doctor
+node baixar-assets.mjs
 ```
 
-- `node baixar-assets.mjs` baixa da App Store do Brasil o ícone e 5 prints do Duolingo, do Spotify e do iFood, mais o ícone do Nubank. Roda com Node 18 ou mais novo, sem instalar nada.
-- `npx skills add ... -g -y -a claude-code` instala as 28 skills do Hyperframes no seu Claude Code (`~/.claude/skills`), sem perguntas. Basta rodar uma vez, não precisa repetir a cada projeto.
-- `npx hyperframes doctor` mostra o que falta (Node, FFmpeg, Chrome).
+- `npx hyperframes skills update` instala as 6 skills do Hyperframes no seu Claude Code, sem perguntas.
+- `npx hyperframes doctor` mostra o que falta no computador. Whisper, TTS e MusicGen são opcionais e não são usados aqui.
+- `node baixar-assets.mjs` baixa da App Store do Brasil os ícones e prints dos exemplos 01, 01b, 01c e 03.
+- O Hyperframes coleta uso anônimo. Para desligar: `npx hyperframes telemetry disable`. Os pedidos deste kit também dispensam a nota de uso que a skill envia.
+- O render pode buscar fontes no Google Fonts e o GSAP num CDN: precisa de internet na primeira vez.
 
-### Rodar um exemplo
+Prefere pedir? Abra a pasta do kit no Claude e cole: *Leia o README deste projeto, instale o Hyperframes e as skills dele e me diga o que falta no meu computador.*
 
-1. Crie uma pasta nova para o vídeo. Troque o nome a cada exemplo, porque o `init` recusa pasta que não está vazia:
-   `npx hyperframes init video-duolingo --resolution portrait`
-   Formato de cada pasta: `portrait` em 01, 01b e 01c; `square` em 02; `landscape` em 03 e 04.
-2. Copie o CONTEÚDO da pasta do exemplo (assets, audio, fotos, cenas, dados.json, roteiro.txt) para dentro do projeto. Pode arrastar no Explorer/Finder ou usar:
-   `cp -r 01-app-duolingo/. video-duolingo/`
-3. Entre na pasta e abra uma **sessão nova** do Claude Code, para as skills carregarem:
-   `cd video-duolingo` e depois `claude`
-4. Cole o texto de `prompt.md`. Quando o Claude terminar, confira e renderize:
-   `npm run check` e `npm run render`
+## Rodar um exemplo
+
+1. Abra a pasta do exemplo numa **sessão nova** do Claude Code (as skills só carregam em sessão nova):
+   `cd 02-produto-cafe-serra` e depois `claude`
+2. Cole o texto de `prompt.md`. Quando terminar, o vídeo está em `renders/`.
 
 Cada exemplo também tem `prompt-detalhado.md`: a mesma encomenda com mais regras, para quem quer controlar cada cena.
 
+## Fazer o seu
+
+Troque os arquivos mantendo os nomes (suas fotos em `assets/fotos/`, sua tabela em `dados.json`, seu texto em `roteiro.txt`) e mude no pedido só o que for diferente.
+
+**A voz.** As narrações em `assets/audio/` (`voz-*.wav` e `par-*.wav`) são sintéticas e já vêm prontas. Se mudar o texto, troque a narração:
+
+- **Com a sua voz:** grave cada frase no celular, salve em WAV ou MP3 e use o nome do seu arquivo no pedido. É o caminho mais simples.
+- **Com voz sintética local, de graça:** precisa de Python. No Linux ou Mac:
+  ```
+  python3 -m venv ~/.venvs/kokoro
+  ~/.venvs/kokoro/bin/pip install kokoro-onnx soundfile
+  export HYPERFRAMES_PYTHON=~/.venvs/kokoro/bin/python
+  npx hyperframes tts "Sua frase aqui." --lang pt-br --voice pm_alex -o voz-1.wav
+  ```
+  A primeira vez baixa um modelo de cerca de 340 MB. Ouça antes de usar: a voz `pf_dora`, por exemplo, puxa para o sotaque de Portugal.
+
+## Se algo não funcionar
+
+O Hyperframes lança versões novas quase todo dia. Este kit foi testado com a **0.10.4**. Se um pedido quebrar numa versão futura, volte para ela:
+
+```
+npx hyperframes@0.10.4 skills update
+```
+
+e acrescente ao pedido: *Use o Hyperframes na versão 0.10.4.*
+
 ## O que é real e o que é do kit
 
-- Apps (Duolingo, Spotify, iFood, Nubank): nomes, notas e contagens de avaliação vêm da App Store do Brasil, consultada em 28/09/2026. Ícones e prints são material público da loja e pertencem aos donos. O prompt pede o selo "Demonstração não oficial". Não sugira parceria e confira os termos antes de publicar algo comercial.
-- Os prints mudam quando o app atualiza a loja. O mapa "print-N mostra tal coisa" vale para 28/09/2026: abra os arquivos baixados e ajuste o prompt se a ordem mudou.
-- Café Serra é uma marca fictícia. As seis imagens são ilustrações vetoriais criadas para o exemplo, não fotos. Troque pelas suas mantendo os nomes.
+- Apps (Duolingo, Spotify, iFood, Nubank): nomes, notas e contagens de avaliação vêm da App Store do Brasil, consultada em 28/09/2026. Ícones e prints são material público da loja e pertencem aos donos. O pedido inclui o selo "Demonstração não oficial, sem vínculo com o app". Não sugira parceria e confira os termos antes de publicar algo comercial.
+- Os prints e ícones mudam quando o app atualiza a loja (em 30/11/2026, o ícone do Duolingo era um temático, amarelo). O mapa "print-N mostra tal coisa" vale para 28/09/2026: abra os arquivos baixados e ajuste o pedido se a ordem mudou.
+- Café Serra é uma marca fictícia. As seis imagens são ilustrações vetoriais criadas para o exemplo, não fotos.
 - A fábula "A cigarra e a formiga" é de Esopo (domínio público); o texto de `roteiro.txt` é uma recontagem.
+- As narrações foram geradas com Kokoro, voz `pm_alex`.
 - As quatro trilhas são originais, sintetizadas para o kit, sem direitos de terceiros. O código que gerou imagens e música está em `_fontes`.
 - `dados.json`: avaliações totais da loja BR (todas as versões) e nota média. Os números mudam com o tempo.
 
 ## O que foi testado
 
-- Instalação: `npx hyperframes init` e `npx skills add heygen-com/hyperframes --full-depth -g -y -a claude-code` foram rodados no Linux (CLI 0.8.96) e instalaram as skills sem perguntas. No Windows não foi testado.
-- `baixar-assets.mjs`: testado contra um servidor local que imita a API da Apple (baixa, trata falha e usa o plano B de `assets.json`). Os endereços da API e das imagens foram abertos e conferidos no navegador, mas o download real das imagens não pôde ser rodado no ambiente onde o kit foi montado. Se algo falhar, a mensagem diz qual arquivo.
-- Narração: `hyperframes tts --lang pt-br --voice pf_dora` gerou todas as falas; as durações medidas cabem nas cenas. A qualidade da voz precisa ser ouvida por você.
-- `hyperframes beats` rodou na trilha do café: o detector marca o dobro do andamento real (184 em vez de 92), por isso o prompt pede um corte a cada 4 marcações.
+Em 30/11/2026, no Linux (WSL2), com Node 26.14 e Hyperframes 0.10.4. Nada foi testado no Windows nem no Mac.
+
+| Item | Resultado |
+|---|---|
+| `npx hyperframes@0.10.4 skills update` numa pasta pessoal limpa | 6 skills instaladas em 10 s, sem perguntas |
+| `node baixar-assets.mjs` | baixou tudo. Os prints 3 e 4 do Duolingo têm arquivos novos na loja, com o mesmo conteúdo |
+| `02-produto-cafe-serra/prompt.md` | vídeo pronto e conferido em 9 min, 0 erros no check |
+| `01-app-duolingo/prompt.md` | vídeo pronto e conferido em 13 min, 0 erros no check com a área segura do Reels (para TikTok e Shorts sobram avisos) |
+| `03-motion-graphic-avaliacoes/prompt.md` | vídeo pronto e conferido em 7 min, 0 erros no check |
+| `04-storytelling-cigarra-formiga/prompt.md` | vídeo pronto e conferido em 12 min, 0 erros no check |
+| Narrações (20 arquivos) | transcritas por Whisper: 18 iguais ao texto. No 04, `par-2` saiu "Vem a cantar" (texto: "Venha cantar") e `par-3` saiu "nenhum único" (texto: "nem um único"), o que pode ser da transcrição. Volume em -16 LUFS. O sotaque não foi conferido de ouvido |
+| Voz sintética local | `pip install kokoro-onnx soundfile` e `tts --voice pm_alex` funcionaram num ambiente Python limpo |
+
+As rodadas usaram o pedido curto, num agente novo do Claude Code que não tinha a quem perguntar: numa sessão normal ele pode fazer perguntas. Depois delas, os pedidos receberam ajustes pequenos e não foram rodados de novo: 01 (texto do selo), 02 (mídia em `assets/` e tempos dos textos), 03 (fonte na tela por mais tempo) e 04 (legendas de uma linha e narração em WAV).
+
+**Ainda não rodados na 0.10.4:** os pedidos 01b e 01c, todos os `prompt-detalhado.md` e o pedido de instalação em texto.

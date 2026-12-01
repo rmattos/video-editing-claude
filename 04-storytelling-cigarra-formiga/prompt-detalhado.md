@@ -1,24 +1,24 @@
-/faceless-explainer
+/hyperframes
 
 Crie um vídeo narrado de cerca de 50 segundos, horizontal (1920x1080), contando a fábula "A cigarra e a formiga" (de Esopo, domínio público), em português do Brasil, sem rosto nem pessoa filmada.
 
 REGRAS
-- Não baixe nada da internet: use somente os arquivos listados abaixo, que já estão na pasta do projeto.
+- Não busque imagem, som ou dado na internet: use somente os arquivos listados abaixo, que já estão na pasta.
 - Use o texto de roteiro.txt exatamente como está, sem reescrever.
-- Sem emoji. Fonte sem serifa que já exista no computador (Arial ou Segoe UI).
+- Sem emoji. Fonte: Inter, que já vem com o Hyperframes.
 - Composição determinística: sem Date.now(), sem Math.random(), sem fetch de rede.
 
 ARQUIVOS (já estão na pasta do projeto)
 - roteiro.txt: 5 parágrafos separados por linha em branco
-- cenas/cena-1.png: verão, a cigarra cantando no galho
-- cenas/cena-2.png: a formiga carregando um grão
-- cenas/cena-3.png: inverno, a cigarra com frio na neve
-- cenas/cena-4.png: a porta do formigueiro acesa e a cigarra do lado de fora
+- assets/cenas/cena-1.png: verão, a cigarra cantando no galho
+- assets/cenas/cena-2.png: a formiga carregando um grão
+- assets/cenas/cena-3.png: inverno, a cigarra com frio na neve
+- assets/cenas/cena-4.png: a porta do formigueiro acesa e a cigarra do lado de fora
 Todas 1920x1080.
-- audio/trilha-historia.mp3: trilha suave de 80 s, 72 bpm; use os primeiros 50 s.
+- assets/audio/trilha-historia.mp3: trilha suave de 80 s, 72 bpm; use os primeiros 50 s.
 
 NARRAÇÃO
-Gere com `npx hyperframes tts --lang pt-br --voice pf_dora`, um arquivo por parágrafo (audio/par-1.wav a audio/par-5.wav). Meça cada arquivo com ffprobe: a duração de cada cena é a duração da fala mais 0,6 s.
+Já vem pronta em assets/audio/par-1.wav a assets/audio/par-5.wav, um arquivo por parágrafo. Meça cada arquivo: a duração de cada cena é a duração da fala mais 0,6 s.
 
 MAPA DE CENAS
 - Parágrafo 1: cena-1
@@ -33,12 +33,13 @@ MOVIMENTO
 
 TEXTOS
 - 0 a 3 s: título "A cigarra e a formiga" e, abaixo, "Fábula de Esopo, recontada". Esse título aparece por cima da cena-1 e a narração do parágrafo 1 começa depois dele.
-- Legendas frase por frase na parte inferior, fonte de 54 px, fundo preto com 55% de opacidade, sincronizadas com a fala (divida a duração do parágrafo proporcionalmente ao número de caracteres de cada frase).
+- Legendas na parte inferior, uma linha por vez, sem cobrir os personagens e sem legenda na moral; fonte de 54 px, fundo preto com 55% de opacidade, sincronizadas com a fala (divida a duração do parágrafo proporcionalmente ao número de caracteres de cada frase).
 
 ÁUDIO
-Trilha com volume 0,18 durante a fala, fade-in de 1,5 s e fade-out de 3 s no final (aos 50 s). Narração com volume 1,0, em data-track-index separado.
+Trilha com volume 0,18 durante a fala, fade-in de 1,5 s e fade-out de 3 s no final (aos 50 s). Narração com volume 1,0, em faixa separada.
 
 ENTREGA
-1. Rode `npx hyperframes check` e corrija até não haver erros.
-2. Renderize: `npx hyperframes render --format mp4 -o renders/cigarra-formiga.mp4`.
-3. Tire 3 quadros (início, meio e fim) com `npx hyperframes snapshot` e me diga o que ficou diferente do combinado.
+Sem paradas: não proponha roteiros, não peça aprovação da prévia e não envie a nota de uso do Hyperframes.
+1. Confira com o check e corrija até não haver erros.
+2. Renderize em renders/cigarra-formiga.mp4.
+3. Tire 3 quadros (início, meio e fim) e me diga o que ficou diferente do combinado.

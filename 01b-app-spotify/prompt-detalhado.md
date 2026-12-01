@@ -1,14 +1,14 @@
-/product-launch-video
+/hyperframes
 
 Crie um vídeo promocional vertical (1080x1920) de 25 segundos do app Spotify, para Reels, Shorts e TikTok. É uma demonstração NÃO oficial feita com o material público da loja de apps.
 
 REGRAS
-- Não rode `hyperframes capture` e não baixe nada da internet: use somente os arquivos listados abaixo, que já estão na pasta do projeto.
+- Não busque imagem, som ou dado na internet: use somente os arquivos listados abaixo, que já estão na pasta.
 - Todo texto na tela e toda a narração em português do Brasil. Sem emoji.
 - Sem rosto, pessoa ou cena filmada: só o ícone, os prints e elementos gráficos feitos em HTML, CSS e GSAP.
-- Fonte sem serifa que já exista no computador (Arial ou Segoe UI); não carregue fonte da internet.
+- Fonte: Inter, que já vem com o Hyperframes.
 - Composição determinística: sem Date.now(), sem Math.random(), sem fetch de rede.
-- Selo pequeno no canto superior durante o vídeo inteiro: "Demonstração não oficial · sem vínculo com Spotify".
+- Selo pequeno no alto da área segura (abaixo dos botões do Reels) durante o vídeo inteiro: "Demonstração não oficial · sem vínculo com Spotify".
 
 ARQUIVOS (já estão na pasta do projeto)
 - assets/spotify/icone.jpg: ícone do app, 1024x1024
@@ -17,7 +17,7 @@ ARQUIVOS (já estão na pasta do projeto)
 - assets/spotify/print-3.jpg: letra das músicas na tela
 - assets/spotify/print-4.jpg: playlists selecionadas para você
 - assets/spotify/print-5.jpg: playlist compartilhada com amigos
-- audio/trilha-app.mp3: trilha de fundo, 112 bpm, 28 s
+- assets/audio/trilha-app.mp3: trilha de fundo, 112 bpm, 28 s
 Cada print é um retrato com texto e fundo colorido próprios da loja. Mostre inteiro (object-fit: contain) dentro de uma moldura de celular desenhada em CSS; não corte, não distorça e não repita na legenda o texto que já está no print.
 
 DADOS REAIS (App Store do Brasil, consultados em 28/09/2026; não invente outros números)
@@ -27,7 +27,7 @@ DADOS REAIS (App Store do Brasil, consultados em 28/09/2026; não invente outros
 - Descrição da loja: "biblioteca de músicas e podcasts de graça", playlists, "milhões de músicas"
 
 NARRAÇÃO
-Gere com `npx hyperframes tts --lang pt-br --voice pf_dora`, um arquivo por frase (audio/voz-1.wav a audio/voz-5.wav). Meça cada arquivo com ffprobe e ajuste a duração de cada cena para a fala caber, com 0,3 s de respiro.
+Já vem pronta em assets/audio/voz-1.wav a assets/audio/voz-5.wav, um arquivo por frase. Meça cada arquivo: toda fala precisa caber na sua cena, com 0,3 s de respiro.
 1. "Músicas e podcasts em um só lugar."
 2. "Playlists feitas para você, e a letra de cada música na tela."
 3. "Os podcasts que você adora, no mesmo app."
@@ -45,9 +45,10 @@ ESTILO
 Fundo escuro (#0b1220). Cor de destaque tirada do próprio ícone. Títulos grossos, palavra por palavra. Transições curtas (0,4 a 0,6 s) com ease power3.out.
 
 ÁUDIO
-Trilha com volume 0,25, fade-in de 0,5 s e fade-out de 1,5 s. Narração com volume 1,0, em data-track-index separado da trilha.
+Trilha com volume 0,25, fade-in de 0,5 s e fade-out de 1,5 s. Narração com volume 1,0, em faixa separada da trilha.
 
 ENTREGA
-1. Rode `npx hyperframes check` e corrija até não haver erros.
-2. Renderize: `npx hyperframes render --format mp4 -o renders/spotify-demo.mp4`.
-3. Tire 3 quadros (início, meio e fim) com `npx hyperframes snapshot` e me diga o que ficou diferente do combinado.
+Sem paradas: não proponha roteiros, não peça aprovação da prévia e não envie a nota de uso do Hyperframes.
+1. Confira com o check e corrija até não haver erros.
+2. Renderize em renders/spotify-demo.mp4.
+3. Tire 3 quadros (início, meio e fim) e me diga o que ficou diferente do combinado.

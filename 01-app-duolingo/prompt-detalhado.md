@@ -1,14 +1,14 @@
-/product-launch-video
+/hyperframes
 
 Crie um vídeo promocional vertical (1080x1920) de 25 segundos do app Duolingo, para Reels, Shorts e TikTok. É uma demonstração NÃO oficial feita com o material público da loja de apps.
 
 REGRAS
-- Não rode `hyperframes capture` e não baixe nada da internet: use somente os arquivos listados abaixo, que já estão na pasta do projeto.
+- Não busque imagem, som ou dado na internet: use somente os arquivos listados abaixo, que já estão na pasta.
 - Todo texto na tela e toda a narração em português do Brasil. Sem emoji.
 - Sem rosto, pessoa ou cena filmada: só o ícone, os prints e elementos gráficos feitos em HTML, CSS e GSAP.
-- Fonte sem serifa que já exista no computador (Arial ou Segoe UI); não carregue fonte da internet.
+- Fonte: Inter, que já vem com o Hyperframes.
 - Composição determinística: sem Date.now(), sem Math.random(), sem fetch de rede.
-- Selo pequeno no canto superior durante o vídeo inteiro: "Demonstração não oficial · sem vínculo com Duolingo".
+- Selo pequeno no alto da área segura (abaixo dos botões do Reels) durante o vídeo inteiro: "Demonstração não oficial · sem vínculo com Duolingo".
 
 ARQUIVOS (já estão na pasta do projeto)
 - assets/duolingo/icone.jpg: ícone do app, 1024x1024
@@ -17,7 +17,7 @@ ARQUIVOS (já estão na pasta do projeto)
 - assets/duolingo/print-3.jpg: lições curtinhas, com o mascote
 - assets/duolingo/print-4.jpg: falar e ouvir no novo idioma
 - assets/duolingo/print-5.jpg: vocabulário novo
-- audio/trilha-app.mp3: trilha de fundo, 112 bpm, 28 s
+- assets/audio/trilha-app.mp3: trilha de fundo, 112 bpm, 28 s
 Cada print é um retrato com texto e fundo colorido próprios da loja. Mostre inteiro (object-fit: contain) dentro de uma moldura de celular desenhada em CSS; não corte, não distorça e não repita na legenda o texto que já está no print.
 
 DADOS REAIS (App Store do Brasil, consultados em 28/09/2026; não invente outros números)
@@ -27,7 +27,7 @@ DADOS REAIS (App Store do Brasil, consultados em 28/09/2026; não invente outros
 - Descrição da loja: "lições rápidas e curtinhas", "mais de 40 línguas", app "grátis" para baixar
 
 NARRAÇÃO
-Gere com `npx hyperframes tts --lang pt-br --voice pf_dora`, um arquivo por frase (audio/voz-1.wav a audio/voz-5.wav). Meça cada arquivo com ffprobe e ajuste a duração de cada cena para a fala caber, com 0,3 s de respiro.
+Já vem pronta em assets/audio/voz-1.wav a assets/audio/voz-5.wav, um arquivo por frase. Meça cada arquivo: toda fala precisa caber na sua cena, com 0,3 s de respiro.
 1. "Aprender um idioma em lições rápidas e curtinhas."
 2. "Mais de quarenta línguas para escolher."
 3. "Escute, fale e treine o vocabulário."
@@ -45,9 +45,10 @@ ESTILO
 Fundo escuro (#0b1220). Cor de destaque tirada do próprio ícone. Títulos grossos, palavra por palavra. Transições curtas (0,4 a 0,6 s) com ease power3.out.
 
 ÁUDIO
-Trilha com volume 0,25, fade-in de 0,5 s e fade-out de 1,5 s. Narração com volume 1,0, em data-track-index separado da trilha.
+Trilha com volume 0,25, fade-in de 0,5 s e fade-out de 1,5 s. Narração com volume 1,0, em faixa separada da trilha.
 
 ENTREGA
-1. Rode `npx hyperframes check` e corrija até não haver erros.
-2. Renderize: `npx hyperframes render --format mp4 -o renders/duolingo-demo.mp4`.
-3. Tire 3 quadros (início, meio e fim) com `npx hyperframes snapshot` e me diga o que ficou diferente do combinado.
+Sem paradas: não proponha roteiros, não peça aprovação da prévia e não envie a nota de uso do Hyperframes.
+1. Confira com o check e corrija até não haver erros.
+2. Renderize em renders/duolingo-demo.mp4.
+3. Tire 3 quadros (início, meio e fim) e me diga o que ficou diferente do combinado.
